@@ -1,0 +1,481 @@
+{%- liquid
+  assign bundle_mode = section.settings.bundle_mode
+  assign dedicated_bundle = section.settings.bundle_product
+  assign pod_product = section.settings.pod_product
+  assign case_product = section.settings.case_product
+  assign tablets_product = section.settings.tablets_product
+
+  assign candidate_collections = 'frontpage,daily-care,all' | split: ','
+
+  if pod_product == blank or case_product == blank or tablets_product == blank or dedicated_bundle == blank
+    for handle in candidate_collections
+      assign col = collections[handle]
+      if col != blank
+        for prod in col.products limit: 30
+          assign t = prod.title | downcase
+          if dedicated_bundle == blank and bundle_mode == 'dedicated_product'
+            if t contains 'complete care' or t contains 'bundle' or t contains 'kit'
+              assign dedicated_bundle = prod
+            endif
+          endif
+          if pod_product == blank
+            if t contains 'sonic' or t contains 'pod'
+              unless t contains 'bundle' or t contains 'kit'
+                assign pod_product = prod
+              endunless
+            endif
+          endif
+          if case_product == blank
+            if t contains 'mirror' or t contains 'case'
+              assign case_product = prod
+            endif
+          endif
+          if tablets_product == blank
+            if t contains 'tablet'
+              assign tablets_product = prod
+            endif
+          endif
+        endfor
+      endif
+    endfor
+  endif
+
+  assign resolved_mode = bundle_mode
+  if resolved_mode == 'dedicated_product' and dedicated_bundle == blank
+    if pod_product != blank or case_product != blank or tablets_product != blank
+      assign resolved_mode = 'individual_items'
+    endif
+  endif
+
+  assign computed_individual_total = 0
+  if pod_product != blank
+    assign computed_individual_total = computed_individual_total | plus: pod_product.price
+  endif
+  if case_product != blank
+    assign computed_individual_total = computed_individual_total | plus: case_product.price
+  endif
+  if tablets_product != blank
+    assign computed_individual_total = computed_individual_total | plus: tablets_product.price
+  endif
+
+  assign display_bundle_price = section.settings.display_price
+  assign display_compare_price = section.settings.display_compare_price
+  assign display_savings = section.settings.display_savings
+
+  if resolved_mode == 'dedicated_product' and dedicated_bundle != blank
+    assign display_bundle_price = dedicated_bundle.price | money
+    if dedicated_bundle.compare_at_price > dedicated_bundle.price
+      assign display_compare_price = dedicated_bundle.compare_at_price | money
+      assign saved_cents = dedicated_bundle.compare_at_price | minus: dedicated_bundle.price
+      assign saved_formatted = saved_cents | money
+      assign display_savings = 'Save ' | append: saved_formatted
+    elsif computed_individual_total > dedicated_bundle.price
+      assign display_compare_price = computed_individual_total | money
+      assign saved_cents = computed_individual_total | minus: dedicated_bundle.price
+      assign saved_formatted = saved_cents | money
+      assign display_savings = 'Save ' | append: saved_formatted
+    endif
+  elsif computed_individual_total > 0 and section.settings.display_compare_price == blank
+    assign display_compare_price = computed_individual_total | money
+  endif
+
+  assign active_variant_product = pod_product
+  if resolved_mode == 'dedicated_product' and dedicated_bundle != blank and dedicated_bundle.variants.size > 1
+    assign active_variant_product = dedicated_bundle
+  endif
+
+  assign pod_variant_id = pod_product.selected_or_first_available_variant.id
+  assign case_variant_id = case_product.selected_or_first_available_variant.id
+  assign tablets_variant_id = tablets_product.selected_or_first_available_variant.id
+  assign bundle_variant_id = dedicated_bundle.selected_or_first_available_variant.id
+-%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  id="complete-care-kit"
+  class="cp-section color-{{ section.settings.color_scheme }} section-{{ section.id }}-padding"
+  aria-labelledby="BundleHeading-{{ section.id }}"
+>
+  <div class="cp-container">
+    <div class="cp-bundle-card" data-cp-bundle-root>
+      <div class="cp-bundle__media">
+        {%- if section.settings.image != blank -%}
+          {{
+            section.settings.image
+            | image_url: width: 1200
+            | image_tag:
+              class: 'cp-bundle__img',
+              widths: '550, 800, 1000, 1200',
+              sizes: '(min-width: 990px) 52vw, 100vw',
+              loading: 'lazy',
+              alt: section.settings.heading
+          }}
+        {%- elsif resolved_mode == 'dedicated_product' and dedicated_bundle.featured_image != blank -%}
+          {{
+            dedicated_bundle.featured_image
+            | image_url: width: 1200
+            | image_tag:
+              class: 'cp-bundle__img',
+              widths: '550, 800, 1000, 1200',
+              sizes: '(min-width: 990px) 52vw, 100vw',
+              loading: 'lazy',
+              alt: section.settings.heading
+          }}
+        {%- else -%}
+          <img
+            src="{{ 'cp-bundle-kit.jpg' | asset_url }}"
+            alt="{{ section.settings.heading | escape }}"
+            class="cp-bundle__img"
+            width="1200"
+            height="900"
+            loading="lazy"
+          >
+        {%- endif -%}
+      </div>
+
+      <div class="cp-bundle__body">
+        {%- if section.settings.badge_text != blank -%}
+          <span class="cp-bundle__pill">{{ section.settings.badge_text | escape }}</span>
+        {%- endif -%}
+
+        <h2 id="BundleHeading-{{ section.id }}" class="cp-heading" style="margin-bottom: 0.8rem;">
+          {{ section.settings.heading | escape }}
+        </h2>
+
+        <div class="cp-bundle__price-row">
+          <span class="cp-bundle__price" data-cp-bundle-price>{{ display_bundle_price | escape }}</span>
+          {%- if display_compare_price != blank -%}
+            <span class="cp-bundle__compare">{{ display_compare_price | escape }}</span>
+          {%- endif -%}
+          {%- if display_savings != blank -%}
+            <span class="cp-bundle__savings">{{ display_savings | escape }}</span>
+          {%- endif -%}
+        </div>
+
+        {%- if section.settings.description != blank -%}
+          <p class="cp-subcopy" style="margin-bottom: 2rem; font-size: 1.52rem;">
+            {{ section.settings.description | escape }}
+          </p>
+        {%- endif -%}
+
+        <ul class="cp-bundle__items">
+          <li class="cp-bundle__item">
+            <span class="cp-bundle__item-left">
+              <span class="cp-bundle__item-check" aria-hidden="true">
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 6.2L4.8 9L10 3"/>
+                </svg>
+              </span>
+              <span>
+                {%- if pod_product != blank -%}
+                  {{ pod_product.title | escape }}
+                {%- else -%}
+                  {{ section.settings.item_1_label | escape }}
+                {%- endif -%}
+              </span>
+            </span>
+            {%- if pod_product != blank -%}
+              <span class="cp-bundle__item-price">{{ pod_product.price | money }}</span>
+            {%- endif -%}
+          </li>
+
+          <li class="cp-bundle__item">
+            <span class="cp-bundle__item-left">
+              <span class="cp-bundle__item-check" aria-hidden="true">
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 6.2L4.8 9L10 3"/>
+                </svg>
+              </span>
+              <span>
+                {%- if case_product != blank -%}
+                  {{ case_product.title | escape }}
+                {%- else -%}
+                  {{ section.settings.item_2_label | escape }}
+                {%- endif -%}
+              </span>
+            </span>
+            {%- if case_product != blank -%}
+              <span class="cp-bundle__item-price">{{ case_product.price | money }}</span>
+            {%- endif -%}
+          </li>
+
+          <li class="cp-bundle__item">
+            <span class="cp-bundle__item-left">
+              <span class="cp-bundle__item-check" aria-hidden="true">
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 6.2L4.8 9L10 3"/>
+                </svg>
+              </span>
+              <span>
+                {%- if tablets_product != blank -%}
+                  {{ tablets_product.title | escape }}
+                {%- else -%}
+                  {{ section.settings.item_3_label | escape }}
+                {%- endif -%}
+              </span>
+            </span>
+            {%- if tablets_product != blank -%}
+              <span class="cp-bundle__item-price">{{ tablets_product.price | money }}</span>
+            {%- endif -%}
+          </li>
+        </ul>
+
+        {%- if active_variant_product != blank and active_variant_product.variants.size > 1 -%}
+          <div class="cp-bundle__variant-picker">
+            <span class="cp-bundle__variant-label">
+              Finish: <strong data-cp-selected-finish>{{ active_variant_product.selected_or_first_available_variant.title | escape }}</strong>
+            </span>
+            <div class="cp-bundle__swatches" role="group" aria-label="Select Sonic Pod finish">
+              {%- for variant in active_variant_product.variants -%}
+                {%- liquid
+                  assign v_lower = variant.title | downcase
+                  assign dot_color = '#18181B'
+                  if v_lower contains 'white' or v_lower contains 'stone' or v_lower contains 'cream'
+                    assign dot_color = '#F6F5F2'
+                  endif
+                -%}
+                <button
+                  type="button"
+                  class="cp-bundle__swatch"
+                  data-cp-bundle-variant="{{ variant.id }}"
+                  data-cp-variant-title="{{ variant.title | escape }}"
+                  aria-pressed="{% if variant.id == active_variant_product.selected_or_first_available_variant.id %}true{% else %}false{% endif %}"
+                  {% unless variant.available %}disabled{% endunless %}
+                >
+                  <span class="cp-bundle__swatch-dot" style="background-color: {{ dot_color }};" aria-hidden="true"></span>
+                  <span>{{ variant.title | escape }}</span>
+                </button>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if resolved_mode == 'dedicated_product' and bundle_variant_id != blank -%}
+          <button
+            type="button"
+            class="cp-btn cp-btn--full"
+            data-cp-bundle-add
+            data-bundle-mode="dedicated_product"
+            data-primary-variant="{{ bundle_variant_id }}"
+            data-discount-code="{{ section.settings.discount_code | strip | escape }}"
+            data-redirect-checkout="{{ section.settings.redirect_to_checkout }}"
+          >
+            <span class="cp-btn__spinner" aria-hidden="true"></span>
+            <span class="cp-btn__label">{{ section.settings.cta_label | escape }} — {{ display_bundle_price | escape }}</span>
+          </button>
+        {%- elsif pod_variant_id != blank or case_variant_id != blank or tablets_variant_id != blank -%}
+          <button
+            type="button"
+            class="cp-btn cp-btn--full"
+            data-cp-bundle-add
+            data-bundle-mode="individual_items"
+            data-primary-variant="{{ pod_variant_id }}"
+            data-secondary-variants="{% if case_variant_id != blank %}{{ case_variant_id }}{% endif %}{% if case_variant_id != blank and tablets_variant_id != blank %},{% endif %}{% if tablets_variant_id != blank %}{{ tablets_variant_id }}{% endif %}"
+            data-discount-code="{{ section.settings.discount_code | strip | escape }}"
+            data-redirect-checkout="{{ section.settings.redirect_to_checkout }}"
+          >
+            <span class="cp-btn__spinner" aria-hidden="true"></span>
+            <span class="cp-btn__label">{{ section.settings.cta_label | escape }} — {{ display_bundle_price | escape }}</span>
+          </button>
+        {%- else -%}
+          <a href="{{ routes.all_products_collection_url }}" class="cp-btn cp-btn--full">
+            <span>{{ section.settings.cta_label | escape }}</span>
+          </a>
+        {%- endif -%}
+
+        <p class="cp-bundle__error" data-cp-bundle-error role="alert" hidden></p>
+
+        {%- if section.settings.shipping_note != blank -%}
+          <p class="cp-bundle__note">{{ section.settings.shipping_note | escape }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ClearPulse Bundle Kit",
+  "tag": "div",
+  "class": "section-cp-bundle",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Bundle image",
+      "info": "Leave blank to use bundled Complete Care Kit flat-lay photo."
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Eyebrow pill",
+      "default": "Best Value Bundle"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Complete Care Kit"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Everything you need for a crystal-clear daily routine—at home and on the go."
+    },
+    {
+      "type": "header",
+      "content": "Checkout & Pricing Mode"
+    },
+    {
+      "type": "select",
+      "id": "bundle_mode",
+      "label": "Bundle add-to-cart mode",
+      "default": "individual_items",
+      "options": [
+        {
+          "value": "dedicated_product",
+          "label": "Dedicated Shopify Bundle product"
+        },
+        {
+          "value": "individual_items",
+          "label": "Add 3 individual items + optional discount code"
+        }
+      ],
+      "info": "Use 'Dedicated Shopify Bundle product' if created with the Shopify Bundles app, or 'Add 3 individual items' with a discount code so $79.99 carries cleanly into Checkout."
+    },
+    {
+      "type": "product",
+      "id": "bundle_product",
+      "label": "Dedicated bundle product (for Dedicated mode)"
+    },
+    {
+      "type": "product",
+      "id": "pod_product",
+      "label": "Item 1: ClearPulse Sonic Pod",
+      "info": "Auto-detected from store catalog if left blank."
+    },
+    {
+      "type": "product",
+      "id": "case_product",
+      "label": "Item 2: ClearPulse Magnetic Mirror Case",
+      "info": "Auto-detected from store catalog if left blank."
+    },
+    {
+      "type": "product",
+      "id": "tablets_product",
+      "label": "Item 3: ClearPulse Cleaning Tablets (100-Pack)",
+      "info": "Auto-detected from store catalog if left blank."
+    },
+    {
+      "type": "text",
+      "id": "discount_code",
+      "label": "Automatic checkout discount code (optional)",
+      "info": "Example: COMPLETEKIT. Automatically applied to the cart session so the $79.99 bundle price carries into Shopify Checkout."
+    },
+    {
+      "type": "checkbox",
+      "id": "redirect_to_checkout",
+      "label": "Redirect straight to Checkout on add",
+      "info": "When checked, skips opening the cart drawer and takes shoppers directly to Shopify Checkout.",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Display Labels & Fallback Copy"
+    },
+    {
+      "type": "text",
+      "id": "display_price",
+      "label": "Bundle display price",
+      "default": "$79.99"
+    },
+    {
+      "type": "text",
+      "id": "display_compare_price",
+      "label": "Compare-at display value",
+      "default": "$97.93"
+    },
+    {
+      "type": "text",
+      "id": "display_savings",
+      "label": "Savings badge text",
+      "default": "Save $17.94"
+    },
+    {
+      "type": "text",
+      "id": "item_1_label",
+      "label": "Fallback label 1",
+      "default": "ClearPulse Sonic Pod"
+    },
+    {
+      "type": "text",
+      "id": "item_2_label",
+      "label": "Fallback label 2",
+      "default": "ClearPulse Magnetic Mirror Case"
+    },
+    {
+      "type": "text",
+      "id": "item_3_label",
+      "label": "Fallback label 3",
+      "default": "ClearPulse Cleaning Tablets (100-Pack)"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Add Complete Care Kit"
+    },
+    {
+      "type": "text",
+      "id": "shipping_note",
+      "label": "Shipping & split-shipment disclosure",
+      "default": "Free tracked US shipping (10–15 days; 1–2 day processing). Bundle items may ship separately. 30-day guarantee."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 72
+    }
+  ],
+  "presets": [
+    {
+      "name": "ClearPulse Bundle Kit"
+    }
+  ]
+}
+{% endschema %}

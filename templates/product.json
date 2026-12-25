@@ -1,0 +1,192 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": false
+          }
+        },
+        "cp_trust_row": {
+          "type": "cp_trust_row",
+          "settings": {
+            "item_1": "Free Tracked US Shipping (10–15 Days)",
+            "item_2": "30-Day Guarantee",
+            "item_3": "Fits Aligners, Retainers & Mouthguards"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "tab_how_to_use": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "How to Use",
+            "icon": "check_mark",
+            "content": "<p><strong>01</strong> Fill the stainless-steel basin with cool tap water (add an optional ClearPulse Cleaning Tablet for deep stains).</p><p><strong>02</strong> Submerge your retainer, aligner, or mouthguard completely.</p><p><strong>03</strong> Press the power button once for an automatic 5-minute 45,000 Hz ultrasonic + UV cycle.</p>",
+            "page": ""
+          }
+        },
+        "tab_care": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Care & Safety",
+            "icon": "washing",
+            "content": "<p>Pour water out away from the power inlet after each clean and keep the power port completely dry. Never submerge the pod base in water—wipe the exterior with a soft damp cloth. Do not run the pod without water.</p>",
+            "page": ""
+          }
+        },
+        "tab_shipping": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Shipping & 30-Day Guarantee",
+            "icon": "truck",
+            "content": "<p><strong>Free Tracked US Shipping:</strong> Orders process in 1–2 business days and deliver in <strong>10–15 days</strong> with full tracking. Bundle or multi-item orders may ship separately so each item arrives as fast as possible.</p><p><strong>30-Day Guarantee:</strong> Try ClearPulse at home for 30 days from delivery—if you aren't thrilled, reach out for an easy refund.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "cp_trust_row",
+        "description",
+        "tab_how_to_use",
+        "tab_care",
+        "tab_shipping"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "enable_sticky_atc": true,
+        "color_scheme": "scheme-1",
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "gallery_layout": "thumbnail_slider",
+        "mobile_thumbnails": "show",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": false,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "cp_testimonials": {
+      "type": "cp-testimonials",
+      "blocks": {
+        "quote_1": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Five minutes while I make coffee and my clear retainer actually stays crystal-clear—zero scratching or chalky buildup in the molar grooves.",
+            "author": "Hannah M.",
+            "context_tag": "Essix Retainer • Matte Black"
+          }
+        },
+        "quote_2": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Tap water works great every morning, and one cleaning tablet twice a week keeps my Invisalign trays looking day-one fresh.",
+            "author": "David K.",
+            "context_tag": "Invisalign Aligner • Matte White"
+          }
+        },
+        "quote_3": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Finally an oral-care device that looks minimalist on my vanity instead of like a bulky lab machine. Quiet, fast, and dead simple.",
+            "author": "Rachel S.",
+            "context_tag": "Custom Nightguard • Complete Care Kit"
+          }
+        }
+      },
+      "block_order": [
+        "quote_1",
+        "quote_2",
+        "quote_3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "Customer Notes",
+        "heading": "Trusted by daily wearers.",
+        "subcopy": "Clean, editable customer notes—zero cluttered third-party review popups.",
+        "padding_top": 48,
+        "padding_bottom": 56
+      }
+    },
+    "cp_routine_grid": {
+      "type": "cp-routine-grid",
+      "blocks": {
+        "acc_tablets": {
+          "type": "accessory",
+          "settings": {
+            "auto_match_keyword": "tablet",
+            "fallback_title": "ClearPulse Cleaning Tablets (100-Pack)",
+            "short_description": "Non-abrasive effervescent deep-clean tablets for stubborn stains and daily freshness."
+          }
+        },
+        "acc_case": {
+          "type": "accessory",
+          "settings": {
+            "auto_match_keyword": "mirror",
+            "fallback_title": "ClearPulse Magnetic Mirror Case",
+            "short_description": "Slim magnetic travel case with built-in mirror and ventilated liner."
+          }
+        },
+        "acc_tool": {
+          "type": "accessory",
+          "settings": {
+            "auto_match_keyword": "removal",
+            "fallback_title": "ClearPulse 2-in-1 Aligner Removal Tool & Chewie",
+            "short_description": "Hygienic aligner removal hook + soft silicone seater ring."
+          }
+        }
+      },
+      "block_order": [
+        "acc_tablets",
+        "acc_case",
+        "acc_tool"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "Pairs Well With",
+        "heading": "Complete your routine.",
+        "subcopy": "Add daily accessories straight to your bag in one click.",
+        "quick_add_label": "Quick Add",
+        "padding_top": 40,
+        "padding_bottom": 80
+      }
+    }
+  },
+  "order": [
+    "main",
+    "cp_testimonials",
+    "cp_routine_grid"
+  ]
+}

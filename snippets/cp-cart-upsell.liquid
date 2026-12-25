@@ -1,0 +1,111 @@
+{% doc %}
+  Renders the compact "Pairs Well With" one-click upsell block inside the cart drawer.
+
+  @example
+  {% render 'cp-cart-upsell' %}
+{% enddoc %}
+
+{%- if settings.cp_cart_upsell_enable -%}
+  {%- liquid
+    assign cart_product_ids = cart.items | map: 'product_id'
+
+    assign slot_1 = settings.cp_cart_upsell_product_1
+    assign slot_2 = settings.cp_cart_upsell_product_2
+    assign slot_3 = settings.cp_cart_upsell_product_3
+
+    assign fallback_col = settings.cp_cart_upsell_collection
+    if fallback_col == blank
+      assign fallback_col = collections['frontpage']
+    endif
+    if fallback_col == blank or fallback_col.products_count == 0
+      assign fallback_col = collections['daily-care']
+    endif
+    if fallback_col == blank or fallback_col.products_count == 0
+      assign fallback_col = collections['all']
+    endif
+
+    if slot_1 == blank or slot_2 == blank or slot_3 == blank
+      if fallback_col != blank
+        for prod in fallback_col.products limit: 30
+          assign t = prod.title | downcase
+          if slot_1 == blank and t contains 'tablet'
+            assign slot_1 = prod
+          elsif slot_2 == blank
+            if t contains 'mirror' or t contains 'case'
+              assign slot_2 = prod
+            endif
+          elsif slot_3 == blank
+            if t contains 'removal' or t contains 'chewie' or t contains '2-in-1'
+              assign slot_3 = prod
+            endif
+          endif
+        endfor
+      endif
+    endif
+
+    assign rendered_count = 0
+  -%}
+
+  {%- capture upsell_items_markup -%}
+    {%- for idx in (1..3) -%}
+      {%- liquid
+        assign candidate = blank
+        if idx == 1
+          assign candidate = slot_1
+        elsif idx == 2
+          assign candidate = slot_2
+        elsif idx == 3
+          assign candidate = slot_3
+        endif
+      -%}
+
+      {%- if candidate != blank and candidate.available -%}
+        {%- unless cart_product_ids contains candidate.id -%}
+          {%- assign upsell_variant = candidate.selected_or_first_available_variant -%}
+          {%- if upsell_variant != blank and upsell_variant.available -%}
+            {%- assign rendered_count = rendered_count | plus: 1 -%}
+            <div class="cp-cart-upsell__item">
+              {%- if candidate.featured_image != blank -%}
+                {{
+                  candidate.featured_image
+                  | image_url: width: 120
+                  | image_tag:
+                    class: 'cp-cart-upsell__img',
+                    widths: '96, 120',
+                    sizes: '48px',
+                    loading: 'lazy',
+                    alt: candidate.title
+                }}
+              {%- endif -%}
+              <div class="cp-cart-upsell__info">
+                <a href="{{ candidate.url }}" class="cp-cart-upsell__title">
+                  {{ candidate.title | escape }}
+                </a>
+                <div class="cp-cart-upsell__price">{{ upsell_variant.price | money }}</div>
+              </div>
+              <button
+                type="button"
+                class="cp-cart-upsell__btn"
+                data-cp-cart-upsell-add="{{ upsell_variant.id }}"
+                aria-label="Add {{ candidate.title | escape }} to cart"
+              >
+                + Add
+              </button>
+            </div>
+          {%- endif -%}
+        {%- endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+
+  {%- if rendered_count > 0 -%}
+    <div class="cp-cart-upsell" aria-label="{{ settings.cp_cart_upsell_heading | default: 'Pairs Well With' | escape }}">
+      <p class="cp-cart-upsell__heading">
+        {{ settings.cp_cart_upsell_heading | default: 'Pairs Well With' | escape }}
+      </p>
+      <div class="cp-cart-upsell__list">
+        {{ upsell_items_markup }}
+      </div>
+    </div>
+  {%- endif -%}
+{%- endif -%}

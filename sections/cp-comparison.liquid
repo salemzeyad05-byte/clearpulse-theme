@@ -1,0 +1,317 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  id="Comparison-{{ section.id }}"
+  class="cp-section color-{{ section.settings.color_scheme }} section-{{ section.id }}-padding"
+  aria-labelledby="ComparisonHeading-{{ section.id }}"
+>
+  <div class="cp-container">
+    <div class="cp-comparison__top">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="cp-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 id="ComparisonHeading-{{ section.id }}" class="cp-heading">
+          {{ section.settings.heading | escape }}
+        </h2>
+      </div>
+      {%- if section.settings.subcopy != blank -%}
+        <p class="cp-subcopy">{{ section.settings.subcopy | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.show_visuals -%}
+      <div class="cp-comparison__visuals">
+        <figure class="cp-comparison__visual-card" style="margin: 0;">
+          {%- if section.settings.left_visual != blank -%}
+            {{
+              section.settings.left_visual
+              | image_url: width: 900
+              | image_tag:
+                class: 'cp-comparison__visual-img',
+                widths: '400, 650, 900',
+                sizes: '(min-width: 750px) 50vw, 100vw',
+                loading: 'lazy',
+                alt: section.settings.col_manual_heading
+            }}
+          {%- else -%}
+            <img
+              src="{{ 'cp-step-2.jpg' | asset_url }}"
+              alt="{{ section.settings.col_manual_heading | escape }}"
+              class="cp-comparison__visual-img"
+              width="900"
+              height="675"
+              loading="lazy"
+            >
+          {%- endif -%}
+          {%- if section.settings.left_visual_caption != blank -%}
+            <figcaption class="cp-comparison__visual-caption">
+              {{ section.settings.left_visual_caption | escape }}
+            </figcaption>
+          {%- endif -%}
+        </figure>
+
+        <figure class="cp-comparison__visual-card" style="margin: 0;">
+          {%- if section.settings.right_visual != blank -%}
+            {{
+              section.settings.right_visual
+              | image_url: width: 900
+              | image_tag:
+                class: 'cp-comparison__visual-img',
+                widths: '400, 650, 900',
+                sizes: '(min-width: 750px) 50vw, 100vw',
+                loading: 'lazy',
+                alt: section.settings.col_clearpulse_heading
+            }}
+          {%- else -%}
+            <img
+              src="{{ 'cp-product-pod-duo.jpg' | asset_url }}"
+              alt="{{ section.settings.col_clearpulse_heading | escape }}"
+              class="cp-comparison__visual-img"
+              width="1000"
+              height="1000"
+              loading="lazy"
+            >
+          {%- endif -%}
+          {%- if section.settings.right_visual_caption != blank -%}
+            <figcaption class="cp-comparison__visual-caption">
+              {{ section.settings.right_visual_caption | escape }}
+            </figcaption>
+          {%- endif -%}
+        </figure>
+      </div>
+    {%- endif -%}
+
+    <div
+      class="cp-table-wrapper"
+      tabindex="0"
+      role="region"
+      aria-labelledby="ComparisonTableCaption-{{ section.id }}"
+    >
+      <table
+        class="cp-compare-table"
+        style="--cp-col-2: '{{ section.settings.col_manual_heading | escape }}'; --cp-col-3: '{{ section.settings.col_clearpulse_heading | escape }}';"
+      >
+        <caption id="ComparisonTableCaption-{{ section.id }}">
+          {{ section.settings.heading | escape }}: {{ section.settings.col_manual_heading | escape }} vs.
+          {{ section.settings.col_clearpulse_heading | escape }}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ section.settings.col_criteria_heading | escape }}</th>
+            <th scope="col">{{ section.settings.col_manual_heading | escape }}</th>
+            <th scope="col" class="cp-col-clearpulse">{{ section.settings.col_clearpulse_heading | escape }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr {{ block.shopify_attributes }}>
+              <th scope="row">{{ block.settings.criteria | escape }}</th>
+              <td class="cp-cell-manual">
+                <span class="cp-status-inline">
+                  <span class="cp-status-icon cp-status-icon--fail" aria-hidden="true">
+                    <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                      <path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5"/>
+                    </svg>
+                  </span>
+                  <span>{{ block.settings.manual_text | escape }}</span>
+                </span>
+              </td>
+              <td class="cp-cell-clearpulse">
+                <span class="cp-status-inline">
+                  <span class="cp-status-icon cp-status-icon--pass" aria-hidden="true">
+                    <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2 6.2L4.8 9L10 3"/>
+                    </svg>
+                  </span>
+                  <span>{{ block.settings.clearpulse_text | escape }}</span>
+                </span>
+              </td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ClearPulse Comparison",
+  "tag": "div",
+  "class": "section-cp-comparison",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Why Ultrasonic"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Brushing scratches plastic. Micro-bubbles don't."
+    },
+    {
+      "type": "textarea",
+      "id": "subcopy",
+      "label": "Subheading",
+      "default": "Toothpaste contains abrasives designed for enamel—not clear orthodontic polymer. ClearPulse lifts buildup cleanly from every ridge."
+    },
+    {
+      "type": "text",
+      "id": "col_criteria_heading",
+      "label": "Column 1 heading",
+      "default": "Cleaning Factor"
+    },
+    {
+      "type": "text",
+      "id": "col_manual_heading",
+      "label": "Column 2 heading",
+      "default": "Toothbrush & Toothpaste"
+    },
+    {
+      "type": "text",
+      "id": "col_clearpulse_heading",
+      "label": "Column 3 heading",
+      "default": "ClearPulse Sonic Pod"
+    },
+    {
+      "type": "header",
+      "content": "Optional Comparison Visuals"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_visuals",
+      "label": "Show side-by-side editorial visuals above table",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "left_visual",
+      "label": "Left comparison image"
+    },
+    {
+      "type": "text",
+      "id": "left_visual_caption",
+      "label": "Left image caption",
+      "default": "Gentle submersion without abrasive bristles."
+    },
+    {
+      "type": "image_picker",
+      "id": "right_visual",
+      "label": "Right comparison image"
+    },
+    {
+      "type": "text",
+      "id": "right_visual_caption",
+      "label": "Right image caption",
+      "default": "Available in Matte Black and Matte White."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 72
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Comparison row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "criteria",
+          "label": "Criteria",
+          "default": "Surface Protection"
+        },
+        {
+          "type": "text",
+          "id": "manual_text",
+          "label": "Toothbrush & Toothpaste",
+          "default": "Scratches clear plastic and leaves permanent cloudiness"
+        },
+        {
+          "type": "text",
+          "id": "clearpulse_text",
+          "label": "ClearPulse Sonic Pod",
+          "default": "Zero abrasion—45,000 Hz micro-bubbles keep trays clear"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ClearPulse Comparison",
+      "blocks": [
+        {
+          "type": "row",
+          "settings": {
+            "criteria": "Plastic Clarity",
+            "manual_text": "Scratches clear plastic and creates microscopic grooves that turn cloudy",
+            "clearpulse_text": "Zero abrasion—45,000 Hz ultrasonic micro-bubbles preserve crystal clarity"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "criteria": "Crevice Reach",
+            "manual_text": "Bristles miss tight molar grooves, attachment wells, and wire clasps",
+            "clearpulse_text": "Micro-bubbles reach 360° into every crevice and ridge automatically"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "criteria": "Sanitization",
+            "manual_text": "No UV support; odor-causing film can remain trapped in scratches",
+            "clearpulse_text": "Built-in UV light runs alongside ultrasonic cleaning for a fresher finish"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "criteria": "Daily Effort",
+            "manual_text": "Manual sink scrubbing morning and night",
+            "clearpulse_text": "One button, cool tap water, and a 5-minute auto-shutoff"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

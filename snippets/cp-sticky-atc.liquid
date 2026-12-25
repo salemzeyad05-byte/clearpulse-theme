@@ -1,0 +1,64 @@
+{% doc %}
+  Renders the mobile-first ClearPulse sticky Add-to-Cart bar on product pages.
+
+  @param {object} product - The current Shopify product object.
+  @param {string} section_id - The parent main-product section ID.
+{% enddoc %}
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign thumb_image = current_variant.featured_image | default: product.featured_image
+-%}
+
+<div
+  class="cp-sticky-atc"
+  data-cp-sticky-atc
+  data-section-id="{{ section_id }}"
+  aria-hidden="true"
+>
+  <div class="cp-sticky-atc__inner">
+    <div class="cp-sticky-atc__info">
+      {%- if thumb_image != blank -%}
+        {{
+          thumb_image
+          | image_url: width: 120
+          | image_tag:
+            class: 'cp-sticky-atc__thumb',
+            widths: '88, 120',
+            sizes: '44px',
+            loading: 'lazy',
+            alt: product.title
+        }}
+      {%- endif -%}
+      <div class="cp-sticky-atc__text">
+        <p class="cp-sticky-atc__title">{{ product.title | escape }}</p>
+        <p class="cp-sticky-atc__meta">
+          {%- unless product.has_only_default_variant -%}
+            <span data-cp-sticky-variant-title>{{ current_variant.title | escape }}</span>
+            <span aria-hidden="true"> &middot; </span>
+          {%- endunless -%}
+          <span data-cp-sticky-price>{{ current_variant.price | money }}</span>
+        </p>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="cp-btn cp-sticky-atc__btn"
+      data-cp-sticky-submit
+      data-variant-id="{{ current_variant.id }}"
+      {% unless current_variant.available %}
+        disabled aria-disabled="true"
+      {% endunless %}
+    >
+      <span class="cp-btn__spinner" aria-hidden="true"></span>
+      <span class="cp-btn__label">
+        {%- if current_variant.available -%}
+          {{ 'products.product.add_to_cart' | t }}
+        {%- else -%}
+          {{ 'products.product.sold_out' | t }}
+        {%- endif -%}
+      </span>
+    </button>
+  </div>
+</div>

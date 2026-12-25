@@ -1,0 +1,254 @@
+{%- liquid
+  assign hero_product = section.settings.hero_product
+
+  if hero_product == blank
+    assign candidate_collections = 'frontpage,daily-care,all' | split: ','
+    for handle in candidate_collections
+      assign col = collections[handle]
+      if col != blank
+        for prod in col.products limit: 24
+          assign t = prod.title | downcase
+          if t contains 'sonic' or t contains 'pod'
+            assign hero_product = prod
+            break
+          endif
+        endfor
+      endif
+      if hero_product != blank
+        break
+      endif
+    endfor
+  endif
+
+  assign cta_url = routes.all_products_collection_url
+  if section.settings.cta_link != blank
+    assign cta_url = section.settings.cta_link
+  elsif hero_product != blank
+    assign cta_url = hero_product.url
+  endif
+-%}
+
+<section
+  id="ClearPulseHero-{{ section.id }}"
+  class="cp-hero color-{{ section.settings.color_scheme }}"
+  aria-labelledby="ClearPulseHeroHeading-{{ section.id }}"
+>
+  <div class="cp-hero__media" aria-hidden="true">
+    {%- if section.settings.desktop_image != blank -%}
+      {{
+        section.settings.desktop_image
+        | image_url: width: 2200
+        | image_tag:
+          class: 'cp-hero__img cp-hero__img--desktop',
+          widths: '750, 1100, 1500, 1920, 2200',
+          sizes: '100vw',
+          fetchpriority: 'high',
+          loading: 'eager',
+          alt: ''
+      }}
+    {%- else -%}
+      <img
+        src="{{ 'cp-hero-pod.jpg' | asset_url }}"
+        alt=""
+        class="cp-hero__img cp-hero__img--desktop"
+        width="1600"
+        height="900"
+        fetchpriority="high"
+        loading="eager"
+      >
+    {%- endif -%}
+
+    {%- if section.settings.mobile_image != blank -%}
+      {{
+        section.settings.mobile_image
+        | image_url: width: 1200
+        | image_tag:
+          class: 'cp-hero__img cp-hero__img--mobile',
+          widths: '450, 750, 1000, 1200',
+          sizes: '100vw',
+          fetchpriority: 'high',
+          loading: 'eager',
+          alt: ''
+      }}
+    {%- elsif section.settings.desktop_image != blank -%}
+      {{
+        section.settings.desktop_image
+        | image_url: width: 1200
+        | image_tag:
+          class: 'cp-hero__img cp-hero__img--mobile',
+          widths: '450, 750, 1000, 1200',
+          sizes: '100vw',
+          fetchpriority: 'high',
+          loading: 'eager',
+          alt: ''
+      }}
+    {%- else -%}
+      <img
+        src="{{ 'cp-hero-pod.jpg' | asset_url }}"
+        alt=""
+        class="cp-hero__img cp-hero__img--mobile"
+        width="1600"
+        height="900"
+        fetchpriority="high"
+        loading="eager"
+      >
+    {%- endif -%}
+  </div>
+
+  <div class="cp-hero__scrim" aria-hidden="true"></div>
+
+  <div class="cp-hero__inner">
+    <div class="cp-container">
+      <div class="cp-hero__content">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="cp-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+
+        <h1 id="ClearPulseHeroHeading-{{ section.id }}" class="cp-hero__title">
+          {{ section.settings.heading | escape }}
+        </h1>
+
+        {%- if section.settings.subheading != blank -%}
+          <p class="cp-hero__subtitle">{{ section.settings.subheading | escape }}</p>
+        {%- endif -%}
+
+        <div class="cp-hero__actions">
+          <a href="{{ cta_url }}" class="cp-btn">
+            <span>{{ section.settings.cta_label | escape }}</span>
+            {%- if section.settings.show_price_in_cta and hero_product != blank -%}
+              <span>— {{ hero_product.price | money }}</span>
+            {%- endif -%}
+          </a>
+
+          {%- if section.settings.secondary_cta_label != blank -%}
+            <a
+              href="{{ section.settings.secondary_cta_link | default: '#complete-care-kit' }}"
+              class="cp-btn cp-btn--secondary"
+            >
+              {{ section.settings.secondary_cta_label | escape }}
+            </a>
+          {%- endif -%}
+        </div>
+
+        {%- if section.settings.meta_1 != blank or section.settings.meta_2 != blank or section.settings.meta_3 != blank -%}
+          <div class="cp-hero__meta">
+            {%- if section.settings.meta_1 != blank -%}
+              <span class="cp-hero__meta-item">{{ section.settings.meta_1 | escape }}</span>
+            {%- endif -%}
+            {%- if section.settings.meta_2 != blank -%}
+              <span class="cp-hero__meta-dot" aria-hidden="true"></span>
+              <span class="cp-hero__meta-item">{{ section.settings.meta_2 | escape }}</span>
+            {%- endif -%}
+            {%- if section.settings.meta_3 != blank -%}
+              <span class="cp-hero__meta-dot" aria-hidden="true"></span>
+              <span class="cp-hero__meta-item">{{ section.settings.meta_3 | escape }}</span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ClearPulse Hero",
+  "tag": "div",
+  "class": "section-cp-hero",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop hero image",
+      "info": "Leave blank to use bundled ClearPulse Sonic Pod hero photography."
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile hero image (optional)",
+      "info": "Falls back to desktop image when blank."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "45,000 Hz Ultrasonic + UV"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Headline",
+      "default": "Your retainer shouldn't look like that."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheadline",
+      "default": "Drop it in tap water, press one button, and get a five-minute ultrasonic clean without scratching the plastic."
+    },
+    {
+      "type": "product",
+      "id": "hero_product",
+      "label": "Hero product (ClearPulse Sonic Pod)",
+      "info": "Automatically matches your Sonic Pod product if left blank."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Primary CTA label",
+      "default": "Shop ClearPulse Sonic Pod"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price_in_cta",
+      "label": "Show live product price inside primary CTA",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Primary CTA override link (optional)"
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta_label",
+      "label": "Secondary CTA label",
+      "default": "View Complete Care Kit"
+    },
+    {
+      "type": "url",
+      "id": "secondary_cta_link",
+      "label": "Secondary CTA link"
+    },
+    {
+      "type": "text",
+      "id": "meta_1",
+      "label": "Trust note 1",
+      "default": "Zero abrasion"
+    },
+    {
+      "type": "text",
+      "id": "meta_2",
+      "label": "Trust note 2",
+      "default": "5-min auto-shutoff"
+    },
+    {
+      "type": "text",
+      "id": "meta_3",
+      "label": "Trust note 3",
+      "default": "30-day guarantee"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ClearPulse Hero"
+    }
+  ]
+}
+{% endschema %}

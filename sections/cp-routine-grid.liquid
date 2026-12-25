@@ -1,0 +1,309 @@
+{%- liquid
+  assign source_collection = section.settings.collection
+  if source_collection == blank
+    assign source_collection = collections['frontpage']
+  endif
+  if source_collection == blank or source_collection.products_count == 0
+    assign source_collection = collections['daily-care']
+  endif
+  if source_collection == blank or source_collection.products_count == 0
+    assign source_collection = collections['all']
+  endif
+-%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  id="CompleteYourRoutine-{{ section.id }}"
+  class="cp-section color-{{ section.settings.color_scheme }} section-{{ section.id }}-padding"
+  aria-labelledby="RoutineHeading-{{ section.id }}"
+>
+  <div class="cp-container">
+    <div class="cp-routine__header">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="cp-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 id="RoutineHeading-{{ section.id }}" class="cp-heading">
+          {{ section.settings.heading | escape }}
+        </h2>
+      </div>
+      {%- if section.settings.subcopy != blank -%}
+        <p class="cp-subcopy">{{ section.settings.subcopy | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="cp-routine__grid">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign card_product = block.settings.product
+          assign match_keyword = block.settings.auto_match_keyword | downcase | strip
+
+          if card_product == blank and source_collection != blank
+            if match_keyword != blank
+              for prod in source_collection.products limit: 30
+                assign t = prod.title | downcase
+                if t contains match_keyword
+                  assign card_product = prod
+                  break
+                endif
+              endfor
+            endif
+          endif
+
+          if card_product == blank and collections['all'] != blank and match_keyword != blank
+            for prod in collections['all'].products limit: 40
+              assign t = prod.title | downcase
+              if t contains match_keyword
+                assign card_product = prod
+                break
+              endif
+            endfor
+          endif
+
+          assign fallback_asset = 'cp-product-tablets.jpg'
+          if forloop.index == 2
+            assign fallback_asset = 'cp-product-mirror-case.jpg'
+          elsif forloop.index == 3
+            assign fallback_asset = 'cp-product-removal-tool.jpg'
+          endif
+
+          assign card_title = block.settings.fallback_title
+          assign card_url = routes.all_products_collection_url
+          assign card_variant = blank
+          if card_product != blank
+            assign card_title = card_product.title
+            assign card_url = card_product.url
+            assign card_variant = card_product.selected_or_first_available_variant
+          endif
+        -%}
+
+        <article class="cp-product-card" {{ block.shopify_attributes }}>
+          <a href="{{ card_url }}" class="cp-product-card__media" aria-label="{{ card_title | escape }}">
+            {%- if block.settings.custom_image != blank -%}
+              {{
+                block.settings.custom_image
+                | image_url: width: 900
+                | image_tag:
+                  class: 'cp-product-card__img',
+                  widths: '400, 650, 900',
+                  sizes: '(min-width: 750px) 33vw, 100vw',
+                  loading: 'lazy',
+                  alt: card_title
+              }}
+            {%- elsif card_product != blank and card_product.featured_image != blank -%}
+              {{
+                card_product.featured_image
+                | image_url: width: 900
+                | image_tag:
+                  class: 'cp-product-card__img',
+                  widths: '400, 650, 900',
+                  sizes: '(min-width: 750px) 33vw, 100vw',
+                  loading: 'lazy',
+                  alt: card_title
+              }}
+            {%- else -%}
+              <img
+                src="{{ fallback_asset | asset_url }}"
+                alt="{{ card_title | escape }}"
+                class="cp-product-card__img"
+                width="900"
+                height="900"
+                loading="lazy"
+              >
+            {%- endif -%}
+          </a>
+
+          <div class="cp-product-card__body">
+            <div class="cp-product-card__top">
+              <h3 class="cp-product-card__title">
+                <a href="{{ card_url }}">{{ card_title | escape }}</a>
+              </h3>
+              {%- if card_product != blank -%}
+                <span class="cp-product-card__price">{{ card_product.price | money }}</span>
+              {%- endif -%}
+            </div>
+
+            {%- if block.settings.short_description != blank -%}
+              <p class="cp-product-card__desc">{{ block.settings.short_description | escape }}</p>
+            {%- elsif card_product != blank and card_product.description != blank -%}
+              <p class="cp-product-card__desc">{{ card_product.description | strip_html | truncate: 110 }}</p>
+            {%- endif -%}
+
+            {%- if card_product != blank and card_variant != blank -%}
+              <button
+                type="button"
+                class="cp-btn cp-btn--compact cp-btn--full"
+                data-cp-quick-add="{{ card_variant.id }}"
+                {% unless card_variant.available %}
+                  disabled aria-disabled="true"
+                {% endunless %}
+              >
+                <span class="cp-btn__spinner" aria-hidden="true"></span>
+                <span class="cp-btn__label">
+                  {%- if card_variant.available -%}
+                    {{ section.settings.quick_add_label | escape }}
+                  {%- else -%}
+                    {{ 'products.product.sold_out' | t }}
+                  {%- endif -%}
+                </span>
+              </button>
+            {%- else -%}
+              <a href="{{ card_url }}" class="cp-btn cp-btn--secondary cp-btn--compact cp-btn--full">
+                <span>View Product</span>
+              </a>
+            {%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ClearPulse Routine Grid",
+  "tag": "div",
+  "class": "section-cp-routine-grid",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Daily Essentials"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Complete your routine."
+    },
+    {
+      "type": "textarea",
+      "id": "subcopy",
+      "label": "Subheading",
+      "default": "Purpose-built oral-care accessories designed to pair seamlessly with the ClearPulse Sonic Pod."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Fallback catalog collection",
+      "info": "Defaults to your frontpage / Daily Care collection or All Products."
+    },
+    {
+      "type": "text",
+      "id": "quick_add_label",
+      "label": "Quick-Add button label",
+      "default": "Quick Add"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "accessory",
+      "name": "Accessory",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product",
+          "info": "Leave blank to auto-match from your store catalog using the keyword below."
+        },
+        {
+          "type": "text",
+          "id": "auto_match_keyword",
+          "label": "Auto-match catalog keyword",
+          "default": "tablet",
+          "info": "Used only if Product above is not selected (e.g. 'tablet', 'mirror', 'removal')."
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "Override product image (optional)"
+        },
+        {
+          "type": "text",
+          "id": "fallback_title",
+          "label": "Fallback title",
+          "default": "ClearPulse Cleaning Tablets (100-Pack)"
+        },
+        {
+          "type": "textarea",
+          "id": "short_description",
+          "label": "Short description",
+          "default": "Non-abrasive effervescent tablets that lift coffee, tea, and everyday buildup inside your Sonic Pod."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ClearPulse Routine Grid",
+      "blocks": [
+        {
+          "type": "accessory",
+          "settings": {
+            "auto_match_keyword": "tablet",
+            "fallback_title": "ClearPulse Cleaning Tablets (100-Pack)",
+            "short_description": "Three months of non-abrasive effervescent deep cleaning to lift odors and stubborn staining."
+          }
+        },
+        {
+          "type": "accessory",
+          "settings": {
+            "auto_match_keyword": "mirror",
+            "fallback_title": "ClearPulse Magnetic Mirror Case",
+            "short_description": "Slim magnetic travel case with built-in vanity mirror and ventilated silicone liner for clean storage anywhere."
+          }
+        },
+        {
+          "type": "accessory",
+          "settings": {
+            "auto_match_keyword": "removal",
+            "fallback_title": "ClearPulse 2-in-1 Aligner Removal Tool & Chewie",
+            "short_description": "Hygienic clear-aligner removal hook paired with a soft silicone seater ring—no fingernails required."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

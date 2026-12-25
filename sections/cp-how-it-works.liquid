@@ -1,0 +1,200 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  id="HowItWorks-{{ section.id }}"
+  class="cp-section color-{{ section.settings.color_scheme }} section-{{ section.id }}-padding"
+  aria-labelledby="HowItWorksHeading-{{ section.id }}"
+>
+  <div class="cp-container">
+    <div class="cp-steps__header">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="cp-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 id="HowItWorksHeading-{{ section.id }}" class="cp-heading">
+          {{ section.settings.heading | escape }}
+        </h2>
+      </div>
+      {%- if section.settings.subcopy != blank -%}
+        <p class="cp-subcopy">{{ section.settings.subcopy | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="cp-steps__grid">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign step_fallback = 'cp-step-1.jpg'
+          if forloop.index == 2
+            assign step_fallback = 'cp-step-2.jpg'
+          elsif forloop.index == 3
+            assign step_fallback = 'cp-step-3.jpg'
+          endif
+        -%}
+        <article class="cp-step-card" {{ block.shopify_attributes }}>
+          <div class="cp-step-card__media">
+            {%- if block.settings.image != blank -%}
+              {{
+                block.settings.image
+                | image_url: width: 900
+                | image_tag:
+                  class: 'cp-step-card__img',
+                  widths: '400, 600, 900',
+                  sizes: '(min-width: 750px) 33vw, 100vw',
+                  loading: 'lazy',
+                  alt: block.settings.title
+              }}
+            {%- else -%}
+              <img
+                src="{{ step_fallback | asset_url }}"
+                alt="{{ block.settings.title | escape }}"
+                class="cp-step-card__img"
+                width="900"
+                height="675"
+                loading="lazy"
+              >
+            {%- endif -%}
+          </div>
+          <div class="cp-step-card__body">
+            <span class="cp-step-card__number">
+              {{ block.settings.step_number | default: forloop.index | prepend: '0' | slice: -2, 2 }}
+            </span>
+            <h3 class="cp-step-card__title">{{ block.settings.title | escape }}</h3>
+            {%- if block.settings.description != blank -%}
+              <p class="cp-step-card__desc">{{ block.settings.description | escape }}</p>
+            {%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ClearPulse How It Works",
+  "tag": "div",
+  "class": "section-cp-how-it-works",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "How It Works"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Clean in five minutes flat."
+    },
+    {
+      "type": "textarea",
+      "id": "subcopy",
+      "label": "Subheading",
+      "default": "No harsh scrubbing, no cloudy micro-scratches. Just tap water and 45,000 Hz ultrasonic precision."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 72
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Step photo or icon",
+          "info": "Leave blank to use bundled ClearPulse step photography."
+        },
+        {
+          "type": "text",
+          "id": "step_number",
+          "label": "Step number",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Step title",
+          "default": "Fill with cool tap water"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Step description",
+          "default": "Pour cool tap water to the max fill line inside the stainless steel tank. Add an optional ClearPulse tablet for deeper stain removal."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ClearPulse How It Works",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "step_number": "01",
+            "title": "Fill with cool tap water",
+            "description": "Pour cool tap water up to the fill line in the stainless-steel basin. Add an optional cleaning tablet for extra freshness."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_number": "02",
+            "title": "Drop in your retainer, aligner, or mouthguard",
+            "description": "Submerge Invisalign trays, clear retainers, nightguards, or sports mouthguards—no manual brushing required."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_number": "03",
+            "title": "Press start (5-minute auto-shutoff)",
+            "description": "One button activates 45,000 Hz micro-bubbles and built-in UV light, shutting off automatically after five minutes."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,176 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  id="ClearPulseFAQ-{{ section.id }}"
+  class="cp-section color-{{ section.settings.color_scheme }} section-{{ section.id }}-padding"
+  aria-labelledby="FaqHeading-{{ section.id }}"
+>
+  <div class="cp-container">
+    <div class="cp-faq__layout">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="cp-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 id="FaqHeading-{{ section.id }}" class="cp-heading">
+          {{ section.settings.heading | escape }}
+        </h2>
+        {%- if section.settings.subcopy != blank -%}
+          <p class="cp-subcopy">{{ section.settings.subcopy | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="cp-faq__list">
+        {%- for block in section.blocks -%}
+          <details
+            class="cp-faq__item"
+            {% if forloop.first and section.settings.open_first_item %}
+              open
+            {% endif %}
+            {{ block.shopify_attributes }}
+          >
+            <summary class="cp-faq__summary">
+              {{ block.settings.question | escape }}
+            </summary>
+            <div class="cp-faq__answer rte">
+              {{ block.settings.answer }}
+            </div>
+          </details>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ClearPulse FAQ",
+  "tag": "div",
+  "class": "section-cp-faq",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Common Questions"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Everything you need to know."
+    },
+    {
+      "type": "textarea",
+      "id": "subcopy",
+      "label": "Subheading",
+      "default": "Straight answers on appliance compatibility, daily care, shipping timelines, and our 30-day guarantee."
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first_item",
+      "label": "Open first question by default",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 88
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "What oral appliances work with the ClearPulse Sonic Pod?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>ClearPulse works safely with Invisalign and other clear aligners, Essix and Hawley retainers, custom nightguards, sports mouthguards, and removable dentures.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ClearPulse FAQ",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What oral appliances are compatible with ClearPulse?",
+            "answer": "<p>The ClearPulse Sonic Pod is designed for Invisalign and other clear aligners, Essix and wire Hawley retainers, custom nightguards, sports mouthguards, and removable dental appliances. Its 45,000 Hz micro-bubbles clean without warping or scratching orthodontic plastic.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do I have to use cleaning tablets every time?",
+            "answer": "<p>No—cool tap water alone delivers an effective daily ultrasonic clean. For coffee, tea, or stubborn odor buildup, drop in one ClearPulse Cleaning Tablet before starting your 5-minute cycle (daily or a few times a week).</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How do I care for the Sonic Pod?",
+            "answer": "<p>Pour out used water after each cycle and rinse the stainless-steel chamber carefully while keeping the power port completely dry. Never submerge the base unit in water—simply wipe the matte exterior with a clean, damp cloth.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long does shipping take, and do bundle items ship together?",
+            "answer": "<p>All US orders include free tracked shipping and arrive in <strong>10–15 days</strong> (plus 1–2 business days for order processing). If you order the Complete Care Kit or multiple items, products may ship separately from our fulfillment partners so each piece reaches you as quickly as possible—you will receive tracking for every package.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What does the 30-day guarantee cover?",
+            "answer": "<p>Try ClearPulse risk-free at home for 30 days from delivery. If your retainer or aligner doesn't look and feel noticeably cleaner, contact our support team for a straightforward return or refund.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

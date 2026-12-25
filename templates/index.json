@@ -1,0 +1,246 @@
+{
+  "sections": {
+    "cp_hero": {
+      "type": "cp-hero",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "45,000 Hz Ultrasonic + UV",
+        "heading": "Your retainer shouldn't look like that.",
+        "subheading": "Drop it in tap water, press one button, and get a five-minute ultrasonic clean without scratching the plastic.",
+        "cta_label": "Shop ClearPulse Sonic Pod",
+        "show_price_in_cta": true,
+        "secondary_cta_label": "Complete Care Kit — $79.99",
+        "secondary_cta_link": "",
+        "meta_1": "Zero abrasion",
+        "meta_2": "5-min auto-shutoff",
+        "meta_3": "30-day guarantee"
+      }
+    },
+    "cp_how_it_works": {
+      "type": "cp-how-it-works",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "step_number": "01",
+            "title": "Fill with cool tap water",
+            "description": "Pour cool tap water to the max line inside the brushed stainless-steel tank. Drop in an optional cleaning tablet for stubborn stains."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "step_number": "02",
+            "title": "Drop in your retainer, aligner, or mouthguard",
+            "description": "Place Invisalign trays, clear retainers, custom nightguards, or sports mouthguards into the chamber—no bristles or scrubbing."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "step_number": "03",
+            "title": "Press start (5-minute auto-shutoff)",
+            "description": "One touch activates 45,000 Hz micro-bubbles and built-in UV light, shutting off automatically after five minutes."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "How It Works",
+        "heading": "Five minutes. Zero scrubbing.",
+        "subcopy": "Designed for daily vanity counters—quiet, compact, and engineered to keep orthodontic plastic crystal-clear.",
+        "padding_top": 72,
+        "padding_bottom": 64
+      }
+    },
+    "cp_comparison": {
+      "type": "cp-comparison",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "criteria": "Surface Clarity",
+            "manual_text": "Scratches clear plastic and leaves permanent cloudiness",
+            "clearpulse_text": "Zero abrasion—45,000 Hz micro-bubbles preserve crystal clarity"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "criteria": "Crevice Reach",
+            "manual_text": "Misses tight molar crevices, attachment wells, and clasps",
+            "clearpulse_text": "Reaches every crevice 360° with microscopic acoustic cavitation"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "criteria": "Sanitization",
+            "manual_text": "No UV support; buildup settles into micro-scratches",
+            "clearpulse_text": "Built-in UV light runs alongside ultrasonic waves for deeper freshness"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "criteria": "Daily Routine",
+            "manual_text": "Manual scrubbing over the sink twice a day",
+            "clearpulse_text": "One button with tap water and 5-minute automatic shutoff"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "The Clinical Difference",
+        "heading": "Why brushing ruins clear retainers.",
+        "subcopy": "Toothpaste abrasives are formulated for enamel, not clear polymer. ClearPulse lifts residue cleanly without contact abrasion.",
+        "col_criteria_heading": "Cleaning Factor",
+        "col_manual_heading": "Toothbrush & Toothpaste",
+        "col_clearpulse_heading": "ClearPulse Sonic Pod",
+        "show_visuals": false,
+        "padding_top": 56,
+        "padding_bottom": 72
+      }
+    },
+    "cp_bundle": {
+      "type": "cp-bundle",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "badge_text": "Most Popular Bundle",
+        "heading": "Complete Care Kit",
+        "description": "Pair the ClearPulse Sonic Pod with our Magnetic Mirror Case and a 100-Pack of effervescent Cleaning Tablets for effortless care at home and on the go.",
+        "bundle_mode": "individual_items",
+        "discount_code": "COMPLETEKIT",
+        "redirect_to_checkout": false,
+        "display_price": "$79.99",
+        "display_compare_price": "$97.93",
+        "display_savings": "Save $17.94",
+        "item_1_label": "ClearPulse Sonic Pod",
+        "item_2_label": "ClearPulse Magnetic Mirror Case",
+        "item_3_label": "ClearPulse Cleaning Tablets (100-Pack)",
+        "cta_label": "Add Complete Care Kit",
+        "shipping_note": "Free tracked US shipping (10–15 days; 1–2 day processing). Bundle items may ship separately. 30-day guarantee.",
+        "padding_top": 48,
+        "padding_bottom": 72
+      }
+    },
+    "cp_routine_grid": {
+      "type": "cp-routine-grid",
+      "blocks": {
+        "acc_tablets": {
+          "type": "accessory",
+          "settings": {
+            "auto_match_keyword": "tablet",
+            "fallback_title": "ClearPulse Cleaning Tablets (100-Pack)",
+            "short_description": "Non-abrasive effervescent deep-clean tablets that lift coffee, tea, and everyday buildup inside your Sonic Pod."
+          }
+        },
+        "acc_case": {
+          "type": "accessory",
+          "settings": {
+            "auto_match_keyword": "mirror",
+            "fallback_title": "ClearPulse Magnetic Mirror Case",
+            "short_description": "Slim magnetic travel case with an integrated vanity mirror and ventilated silicone liner for hygienic storage."
+          }
+        },
+        "acc_tool": {
+          "type": "accessory",
+          "settings": {
+            "auto_match_keyword": "removal",
+            "fallback_title": "ClearPulse 2-in-1 Aligner Removal Tool & Chewie",
+            "short_description": "Hygienic clear-aligner removal hook combined with a soft silicone seater grip—no fingernails required."
+          }
+        }
+      },
+      "block_order": [
+        "acc_tablets",
+        "acc_case",
+        "acc_tool"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "Daily Accessories",
+        "heading": "Complete your routine.",
+        "subcopy": "Minimalist daily essentials engineered to protect clear aligners, retainers, and nightguards.",
+        "quick_add_label": "Quick Add",
+        "padding_top": 56,
+        "padding_bottom": 64
+      }
+    },
+    "cp_faq": {
+      "type": "cp-faq",
+      "blocks": {
+        "faq_compat": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is ClearPulse compatible with Invisalign, retainers, and mouthguards?",
+            "answer": "<p>Yes. The ClearPulse Sonic Pod safely cleans Invisalign and clear aligners, Essix and wire Hawley retainers, custom nightguards, sports mouthguards, and removable dental appliances using gentle 45,000 Hz micro-bubbles with zero plastic abrasion.</p>"
+          }
+        },
+        "faq_tablets": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do I need cleaning tablets for every cycle?",
+            "answer": "<p>Cool tap water alone handles everyday ultrasonic rinsing. Drop in one ClearPulse Cleaning Tablet whenever you want deeper stain, mineral, or odor removal—daily or two to three times per week.</p>"
+          }
+        },
+        "faq_care": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How should I clean and care for the Sonic Pod?",
+            "answer": "<p>After the 5-minute cycle ends, empty the stainless-steel basin from the side opposite the power port and keep the power port dry at all times. Never submerge the pod base in water; wipe the exterior with a soft damp cloth.</p>"
+          }
+        },
+        "faq_shipping": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long does US shipping take, and will bundle items arrive together?",
+            "answer": "<p>Every US order ships free with end-to-end tracking and arrives in <strong>10–15 days</strong> (plus 1–2 business days for processing). When ordering the Complete Care Kit or multiple accessories, items may ship separately so each product arrives as quickly as possible—you'll receive tracking for every parcel.</p>"
+          }
+        },
+        "faq_guarantee": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is your 30-day guarantee?",
+            "answer": "<p>Test ClearPulse in your daily routine for 30 days after delivery. If you are not completely satisfied with how clear and fresh your appliance feels, reach out to our team for a hassle-free refund or replacement.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_compat",
+        "faq_tablets",
+        "faq_care",
+        "faq_shipping",
+        "faq_guarantee"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "FAQ",
+        "heading": "Questions, answered clearly.",
+        "subcopy": "Appliance compatibility, daily care, 10–15 day tracked US shipping, and our 30-day guarantee.",
+        "open_first_item": true,
+        "padding_top": 48,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "cp_hero",
+    "cp_how_it_works",
+    "cp_comparison",
+    "cp_bundle",
+    "cp_routine_grid",
+    "cp_faq"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main": {
+      "type": "cp-order-tracking",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "Order Status",
+        "heading": "Track your ClearPulse order.",
+        "subcopy": "Enter the tracking number from your shipping confirmation email to see live carrier updates.",
+        "button_label": "Track Shipment",
+        "tracking_url_prefix": "https://t.17track.net/en#nums=",
+        "shipping_details": "<p><strong>US Tracked Shipping:</strong> Orders process in 1–2 business days and arrive in <strong>10–15 days</strong> with end-to-end tracking. Bundle or multi-item orders may ship separately so each item arrives as quickly as possible.</p>",
+        "padding_top": 56,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
