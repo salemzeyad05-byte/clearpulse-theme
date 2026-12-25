@@ -26,20 +26,15 @@
   elsif hero_product != blank
     assign cta_url = hero_product.url
   endif
-
-  assign use_full_bleed = false
-  if section.settings.desktop_image != blank
-    assign use_full_bleed = true
-  endif
 -%}
 
-{%- if use_full_bleed -%}
-  <section
-    id="ClearPulseHero-{{ section.id }}"
-    class="cp-hero color-{{ section.settings.color_scheme }}"
-    aria-labelledby="ClearPulseHeroHeading-{{ section.id }}"
-  >
-    <div class="cp-hero__media" aria-hidden="true">
+<section
+  id="ClearPulseHero-{{ section.id }}"
+  class="cp-hero color-{{ section.settings.color_scheme }}"
+  aria-labelledby="ClearPulseHeroHeading-{{ section.id }}"
+>
+  <div class="cp-hero__media" aria-hidden="true">
+    {%- if section.settings.desktop_image != blank -%}
       {{
         section.settings.desktop_image
         | image_url: width: 2200
@@ -51,10 +46,21 @@
           loading: 'eager',
           alt: ''
       }}
+    {%- else -%}
+      <img
+        src="{{ 'cp-real-hero.jpg' | asset_url }}"
+        alt=""
+        class="cp-hero__img cp-hero__img--desktop"
+        width="1600"
+        height="900"
+        fetchpriority="high"
+        loading="eager"
+      >
+    {%- endif -%}
 
-      {%- assign mob_img = section.settings.mobile_image | default: section.settings.desktop_image -%}
+    {%- if section.settings.mobile_image != blank -%}
       {{
-        mob_img
+        section.settings.mobile_image
         | image_url: width: 1200
         | image_tag:
           class: 'cp-hero__img cp-hero__img--mobile',
@@ -64,176 +70,85 @@
           loading: 'eager',
           alt: ''
       }}
-    </div>
+    {%- elsif section.settings.desktop_image != blank -%}
+      {{
+        section.settings.desktop_image
+        | image_url: width: 1200
+        | image_tag:
+          class: 'cp-hero__img cp-hero__img--mobile',
+          widths: '450, 750, 1000, 1200',
+          sizes: '100vw',
+          fetchpriority: 'high',
+          loading: 'eager',
+          alt: ''
+      }}
+    {%- else -%}
+      <img
+        src="{{ 'cp-real-hero.jpg' | asset_url }}"
+        alt=""
+        class="cp-hero__img cp-hero__img--mobile"
+        width="1600"
+        height="900"
+        fetchpriority="high"
+        loading="eager"
+      >
+    {%- endif -%}
+  </div>
 
-    <div class="cp-hero__scrim" aria-hidden="true"></div>
+  <div class="cp-hero__scrim" aria-hidden="true"></div>
 
-    <div class="cp-hero__inner">
-      <div class="cp-container">
-        <div class="cp-hero__content">
-          {%- if section.settings.eyebrow != blank -%}
-            <p class="cp-eyebrow">{{ section.settings.eyebrow | escape }}</p>
-          {%- endif -%}
-
-          <h1 id="ClearPulseHeroHeading-{{ section.id }}" class="cp-hero__title">
-            {{ section.settings.heading | escape }}
-          </h1>
-
-          {%- if section.settings.subheading != blank -%}
-            <p class="cp-hero__subtitle">{{ section.settings.subheading | escape }}</p>
-          {%- endif -%}
-
-          <div class="cp-hero__actions">
-            <a href="{{ cta_url }}" class="cp-btn">
-              <span>{{ section.settings.cta_label | escape }}</span>
-              {%- if section.settings.show_price_in_cta and hero_product != blank -%}
-                <span>— {{ hero_product.price | money }}</span>
-              {%- endif -%}
-            </a>
-
-            {%- if section.settings.secondary_cta_label != blank -%}
-              <a
-                href="{{ section.settings.secondary_cta_link | default: '#complete-care-kit' }}"
-                class="cp-btn cp-btn--secondary"
-              >
-                {{ section.settings.secondary_cta_label | escape }}
-              </a>
-            {%- endif -%}
-          </div>
-
-          {%- if section.settings.meta_1 != blank or section.settings.meta_2 != blank or section.settings.meta_3 != blank -%}
-            <div class="cp-hero__meta">
-              {%- if section.settings.meta_1 != blank -%}
-                <span class="cp-hero__meta-item">{{ section.settings.meta_1 | escape }}</span>
-              {%- endif -%}
-              {%- if section.settings.meta_2 != blank -%}
-                <span class="cp-hero__meta-dot" aria-hidden="true"></span>
-                <span class="cp-hero__meta-item">{{ section.settings.meta_2 | escape }}</span>
-              {%- endif -%}
-              {%- if section.settings.meta_3 != blank -%}
-                <span class="cp-hero__meta-dot" aria-hidden="true"></span>
-                <span class="cp-hero__meta-item">{{ section.settings.meta_3 | escape }}</span>
-              {%- endif -%}
-            </div>
-          {%- endif -%}
-        </div>
-      </div>
-    </div>
-  </section>
-{%- else -%}
-  <section
-    id="ClearPulseHero-{{ section.id }}"
-    class="cp-hero-split color-{{ section.settings.color_scheme }}"
-    aria-labelledby="ClearPulseHeroHeading-{{ section.id }}"
-  >
+  <div class="cp-hero__inner">
     <div class="cp-container">
-      <div class="cp-hero-split__grid">
-        <div class="cp-hero__content">
-          {%- if section.settings.eyebrow != blank -%}
-            <p class="cp-eyebrow">{{ section.settings.eyebrow | escape }}</p>
-          {%- endif -%}
+      <div class="cp-hero__content">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="cp-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
 
-          <h1 id="ClearPulseHeroHeading-{{ section.id }}" class="cp-hero__title">
-            {{ section.settings.heading | escape }}
-          </h1>
+        <h1 id="ClearPulseHeroHeading-{{ section.id }}" class="cp-hero__title">
+          {{ section.settings.heading | escape }}
+        </h1>
 
-          {%- if section.settings.subheading != blank -%}
-            <p class="cp-hero__subtitle">{{ section.settings.subheading | escape }}</p>
-          {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <p class="cp-hero__subtitle">{{ section.settings.subheading | escape }}</p>
+        {%- endif -%}
 
-          <div class="cp-hero__actions">
-            <a href="{{ cta_url }}" class="cp-btn">
-              <span>{{ section.settings.cta_label | escape }}</span>
-              {%- if section.settings.show_price_in_cta and hero_product != blank -%}
-                <span>— {{ hero_product.price | money }}</span>
-              {%- endif -%}
-            </a>
-
-            {%- if section.settings.secondary_cta_label != blank -%}
-              <a
-                href="{{ section.settings.secondary_cta_link | default: '#complete-care-kit' }}"
-                class="cp-btn cp-btn--secondary"
-              >
-                {{ section.settings.secondary_cta_label | escape }}
-              </a>
-            {%- endif -%}
-          </div>
-
-          {%- if section.settings.meta_1 != blank or section.settings.meta_2 != blank or section.settings.meta_3 != blank -%}
-            <div class="cp-hero__meta">
-              {%- if section.settings.meta_1 != blank -%}
-                <span class="cp-hero__meta-item">{{ section.settings.meta_1 | escape }}</span>
-              {%- endif -%}
-              {%- if section.settings.meta_2 != blank -%}
-                <span class="cp-hero__meta-dot" aria-hidden="true"></span>
-                <span class="cp-hero__meta-item">{{ section.settings.meta_2 | escape }}</span>
-              {%- endif -%}
-              {%- if section.settings.meta_3 != blank -%}
-                <span class="cp-hero__meta-dot" aria-hidden="true"></span>
-                <span class="cp-hero__meta-item">{{ section.settings.meta_3 | escape }}</span>
-              {%- endif -%}
-            </div>
-          {%- endif -%}
-        </div>
-
-        <div class="cp-hero-split__stage" data-cp-hero-stage>
-          <a href="{{ cta_url }}" class="cp-hero-split__frame" aria-label="{{ hero_product.title | default: section.settings.heading | escape }}">
-            {%- if hero_product != blank and hero_product.featured_image != blank -%}
-              {{
-                hero_product.featured_image
-                | image_url: width: 1200
-                | image_tag:
-                  class: 'cp-hero-split__img',
-                  widths: '450, 750, 1000, 1200',
-                  sizes: '(min-width: 990px) 46vw, 100vw',
-                  fetchpriority: 'high',
-                  loading: 'eager',
-                  alt: hero_product.title,
-                  data-cp-hero-img: ''
-              }}
-            {%- else -%}
-              {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg cp-hero-split__img' }}
+        <div class="cp-hero__actions">
+          <a href="{{ cta_url }}" class="cp-btn">
+            <span>{{ section.settings.cta_label | escape }}</span>
+            {%- if section.settings.show_price_in_cta and hero_product != blank -%}
+              <span>— {{ hero_product.price | money }}</span>
             {%- endif -%}
           </a>
 
-          {%- if hero_product != blank and hero_product.variants.size > 1 -%}
-            <div class="cp-hero-split__finishes" role="group" aria-label="Preview finish">
-              {%- for variant in hero_product.variants -%}
-                {%- liquid
-                  assign v_lower = variant.title | downcase
-                  assign dot_color = '#18181B'
-                  if v_lower contains 'white' or v_lower contains 'ivory' or v_lower contains 'stone'
-                    assign dot_color = '#FFFFFF'
-                  endif
-                  assign v_img = variant.featured_image
-                  if v_img == blank
-                    if forloop.first
-                      assign v_img = hero_product.featured_image
-                    else
-                      assign v_img = hero_product.images.last
-                    endif
-                  endif
-                -%}
-                {%- if v_img != blank -%}
-                  <button
-                    type="button"
-                    class="cp-hero-split__finish-btn"
-                    data-cp-hero-finish="{{ v_img | image_url: width: 1200 }}"
-                    data-cp-hero-finish-alt="{{ hero_product.title | escape }} — {{ variant.title | escape }}"
-                    aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
-                  >
-                    <span class="cp-bundle__swatch-dot" style="background-color: {{ dot_color }};" aria-hidden="true"></span>
-                    <span>{{ variant.title | escape }}</span>
-                  </button>
-                {%- endif -%}
-              {%- endfor -%}
-            </div>
+          {%- if section.settings.secondary_cta_label != blank -%}
+            <a
+              href="{{ section.settings.secondary_cta_link | default: '#complete-care-kit' }}"
+              class="cp-btn cp-btn--secondary"
+            >
+              {{ section.settings.secondary_cta_label | escape }}
+            </a>
           {%- endif -%}
         </div>
+
+        {%- if section.settings.meta_1 != blank or section.settings.meta_2 != blank or section.settings.meta_3 != blank -%}
+          <div class="cp-hero__meta">
+            {%- if section.settings.meta_1 != blank -%}
+              <span class="cp-hero__meta-item">{{ section.settings.meta_1 | escape }}</span>
+            {%- endif -%}
+            {%- if section.settings.meta_2 != blank -%}
+              <span class="cp-hero__meta-dot" aria-hidden="true"></span>
+              <span class="cp-hero__meta-item">{{ section.settings.meta_2 | escape }}</span>
+            {%- endif -%}
+            {%- if section.settings.meta_3 != blank -%}
+              <span class="cp-hero__meta-dot" aria-hidden="true"></span>
+              <span class="cp-hero__meta-item">{{ section.settings.meta_3 | escape }}</span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
       </div>
     </div>
-  </section>
-{%- endif -%}
+  </div>
+</section>
 
 {% schema %}
 {
@@ -250,14 +165,14 @@
     {
       "type": "image_picker",
       "id": "desktop_image",
-      "label": "Custom full-bleed hero image (optional)",
-      "info": "Leave blank to showcase the real ClearPulse Sonic Pod product photo automatically."
+      "label": "Desktop hero image",
+      "info": "Leave blank to use real ClearPulse Sonic Pod studio photography."
     },
     {
       "type": "image_picker",
       "id": "mobile_image",
-      "label": "Custom mobile hero image (optional)",
-      "info": "Used when a custom desktop full-bleed hero image is set."
+      "label": "Mobile hero image (optional)",
+      "info": "Falls back to desktop image when blank."
     },
     {
       "type": "text",

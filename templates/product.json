@@ -4,12 +4,10 @@
       "type": "main-product",
       "blocks": {
         "title": {
-          "type": "title",
-          "settings": {}
+          "type": "title"
         },
         "price": {
-          "type": "price",
-          "settings": {}
+          "type": "price"
         },
         "variant_picker": {
           "type": "variant_picker",
@@ -19,8 +17,7 @@
           }
         },
         "quantity_selector": {
-          "type": "quantity_selector",
-          "settings": {}
+          "type": "quantity_selector"
         },
         "buy_buttons": {
           "type": "buy_buttons",
@@ -38,16 +35,14 @@
           }
         },
         "description": {
-          "type": "description",
-          "settings": {}
+          "type": "description"
         },
         "tab_how_to_use": {
           "type": "collapsible_tab",
           "settings": {
             "heading": "How to Use",
             "icon": "check_mark",
-            "content": "<p><strong>01</strong> Fill the stainless-steel basin with cool tap water (add an optional ClearPulse Cleaning Tablet for deep stains).</p><p><strong>02</strong> Submerge your retainer, aligner, or mouthguard completely.</p><p><strong>03</strong> Press the power button once for an automatic 5-minute 45,000 Hz ultrasonic + UV cycle.</p>",
-            "page": ""
+            "content": "<p><strong>01</strong> Fill the stainless-steel basin with cool tap water (add an optional ClearPulse Cleaning Tablet for deep stains).</p><p><strong>02</strong> Submerge your retainer, aligner, or mouthguard completely.</p><p><strong>03</strong> Press the power button once for an automatic 5-minute 45,000 Hz ultrasonic + UV cycle.</p>"
           }
         },
         "tab_care": {
@@ -55,8 +50,7 @@
           "settings": {
             "heading": "Care & Safety",
             "icon": "washing",
-            "content": "<p>Pour water out away from the power inlet after each clean and keep the power port completely dry. Never submerge the pod base in water—wipe the exterior with a soft damp cloth. Do not run the pod without water.</p>",
-            "page": ""
+            "content": "<p>Pour water out away from the power inlet after each clean and keep the power port completely dry. Never submerge the pod base in water—wipe the exterior with a soft damp cloth. Do not run the pod without water.</p>"
           }
         },
         "tab_shipping": {
@@ -64,8 +58,7 @@
           "settings": {
             "heading": "Shipping & 30-Day Guarantee",
             "icon": "truck",
-            "content": "<p><strong>Free Tracked US Shipping:</strong> Orders process in 1–2 business days and deliver in <strong>10–15 days</strong> with full tracking. Bundle or multi-item orders may ship separately so each item arrives as fast as possible.</p><p><strong>30-Day Guarantee:</strong> Try ClearPulse at home for 30 days from delivery—if you aren't thrilled, reach out for an easy refund.</p>",
-            "page": ""
+            "content": "<p><strong>Free Tracked US Shipping:</strong> Orders process in 1–2 business days and deliver in <strong>10–15 days</strong> with full tracking. Bundle or multi-item orders may ship separately so each item arrives as fast as possible.</p><p><strong>30-Day Guarantee:</strong> Try ClearPulse at home for 30 days from delivery—if you aren't thrilled, reach out for an easy refund.</p>"
           }
         }
       },
@@ -106,7 +99,7 @@
           "settings": {
             "quote": "Five minutes while I make coffee and my clear retainer actually stays crystal-clear—zero scratching or chalky buildup in the molar grooves.",
             "author": "Hannah M.",
-            "context_tag": "Essix Retainer • Matte Black"
+            "context_tag": "Essix Retainer • Black"
           }
         },
         "quote_2": {
@@ -114,7 +107,7 @@
           "settings": {
             "quote": "Tap water works great every morning, and one cleaning tablet twice a week keeps my Invisalign trays looking day-one fresh.",
             "author": "David K.",
-            "context_tag": "Invisalign Aligner • Matte White"
+            "context_tag": "Invisalign Aligner • White"
           }
         },
         "quote_3": {

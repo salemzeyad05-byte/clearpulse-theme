@@ -135,64 +135,14 @@
               alt: section.settings.heading
           }}
         {%- else -%}
-          <div class="cp-bundle-collage">
-            <div class="cp-bundle-collage__hero">
-              {%- if pod_product != blank and pod_product.featured_image != blank -%}
-                {{
-                  pod_product.featured_image
-                  | image_url: width: 900
-                  | image_tag:
-                    class: 'cp-bundle-collage__img',
-                    widths: '400, 650, 900',
-                    sizes: '(min-width: 990px) 42vw, 90vw',
-                    loading: 'lazy',
-                    alt: pod_product.title,
-                    data-cp-bundle-pod-img: ''
-                }}
-              {%- else -%}
-                {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg cp-bundle-collage__img' }}
-              {%- endif -%}
-              <span class="cp-bundle-collage__tag">01 &middot; {{ pod_product.title | default: section.settings.item_1_label | escape }}</span>
-            </div>
-
-            <div class="cp-bundle-collage__subgrid">
-              <div class="cp-bundle-collage__tile">
-                {%- if case_product != blank and case_product.featured_image != blank -%}
-                  {{
-                    case_product.featured_image
-                    | image_url: width: 600
-                    | image_tag:
-                      class: 'cp-bundle-collage__img',
-                      widths: '300, 500, 600',
-                      sizes: '(min-width: 990px) 22vw, 45vw',
-                      loading: 'lazy',
-                      alt: case_product.title
-                  }}
-                {%- else -%}
-                  {{ 'product-2' | placeholder_svg_tag: 'placeholder-svg cp-bundle-collage__img' }}
-                {%- endif -%}
-                <span class="cp-bundle-collage__tag">02 &middot; Mirror Case</span>
-              </div>
-
-              <div class="cp-bundle-collage__tile">
-                {%- if tablets_product != blank and tablets_product.featured_image != blank -%}
-                  {{
-                    tablets_product.featured_image
-                    | image_url: width: 600
-                    | image_tag:
-                      class: 'cp-bundle-collage__img',
-                      widths: '300, 500, 600',
-                      sizes: '(min-width: 990px) 22vw, 45vw',
-                      loading: 'lazy',
-                      alt: tablets_product.title
-                  }}
-                {%- else -%}
-                  {{ 'product-3' | placeholder_svg_tag: 'placeholder-svg cp-bundle-collage__img' }}
-                {%- endif -%}
-                <span class="cp-bundle-collage__tag">03 &middot; 100-Pack Tablets</span>
-              </div>
-            </div>
-          </div>
+          <img
+            src="{{ 'cp-real-bundle.jpg' | asset_url }}"
+            alt="{{ section.settings.heading | escape }}"
+            class="cp-bundle__img"
+            width="1200"
+            height="900"
+            loading="lazy"
+          >
         {%- endif -%}
       </div>
 
