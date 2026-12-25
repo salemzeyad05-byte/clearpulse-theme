@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "name": "t:sections.footer.name",
   "type": "footer",
@@ -23,9 +32,13 @@
           "settings": {
             "heading": "Support & Policies",
             "shipping_label": "Shipping Policy",
+            "shipping_url": "",
             "refund_label": "Refund Policy",
+            "refund_url": "",
             "contact_label": "Contact Us",
-            "tracking_label": "Order Tracking"
+            "contact_url": "",
+            "tracking_label": "",
+            "tracking_url": ""
           }
         },
         "shipping_promise": {
