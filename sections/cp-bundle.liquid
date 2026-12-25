@@ -128,21 +128,71 @@
             dedicated_bundle.featured_image
             | image_url: width: 1200
             | image_tag:
-              class: 'cp-bundle__img',
+              class: 'cp-bundle__img cp-bundle__img--contain',
               widths: '550, 800, 1000, 1200',
               sizes: '(min-width: 990px) 52vw, 100vw',
               loading: 'lazy',
               alt: section.settings.heading
           }}
         {%- else -%}
-          <img
-            src="{{ 'cp-bundle-kit.jpg' | asset_url }}"
-            alt="{{ section.settings.heading | escape }}"
-            class="cp-bundle__img"
-            width="1200"
-            height="900"
-            loading="lazy"
-          >
+          <div class="cp-bundle-collage">
+            <div class="cp-bundle-collage__hero">
+              {%- if pod_product != blank and pod_product.featured_image != blank -%}
+                {{
+                  pod_product.featured_image
+                  | image_url: width: 900
+                  | image_tag:
+                    class: 'cp-bundle-collage__img',
+                    widths: '400, 650, 900',
+                    sizes: '(min-width: 990px) 42vw, 90vw',
+                    loading: 'lazy',
+                    alt: pod_product.title,
+                    data-cp-bundle-pod-img: ''
+                }}
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg cp-bundle-collage__img' }}
+              {%- endif -%}
+              <span class="cp-bundle-collage__tag">01 &middot; {{ pod_product.title | default: section.settings.item_1_label | escape }}</span>
+            </div>
+
+            <div class="cp-bundle-collage__subgrid">
+              <div class="cp-bundle-collage__tile">
+                {%- if case_product != blank and case_product.featured_image != blank -%}
+                  {{
+                    case_product.featured_image
+                    | image_url: width: 600
+                    | image_tag:
+                      class: 'cp-bundle-collage__img',
+                      widths: '300, 500, 600',
+                      sizes: '(min-width: 990px) 22vw, 45vw',
+                      loading: 'lazy',
+                      alt: case_product.title
+                  }}
+                {%- else -%}
+                  {{ 'product-2' | placeholder_svg_tag: 'placeholder-svg cp-bundle-collage__img' }}
+                {%- endif -%}
+                <span class="cp-bundle-collage__tag">02 &middot; Mirror Case</span>
+              </div>
+
+              <div class="cp-bundle-collage__tile">
+                {%- if tablets_product != blank and tablets_product.featured_image != blank -%}
+                  {{
+                    tablets_product.featured_image
+                    | image_url: width: 600
+                    | image_tag:
+                      class: 'cp-bundle-collage__img',
+                      widths: '300, 500, 600',
+                      sizes: '(min-width: 990px) 22vw, 45vw',
+                      loading: 'lazy',
+                      alt: tablets_product.title
+                  }}
+                {%- else -%}
+                  {{ 'product-3' | placeholder_svg_tag: 'placeholder-svg cp-bundle-collage__img' }}
+                {%- endif -%}
+                <span class="cp-bundle-collage__tag">03 &middot; 100-Pack Tablets</span>
+              </div>
+            </div>
+          </div>
         {%- endif -%}
       </div>
 
@@ -236,7 +286,7 @@
         {%- if active_variant_product != blank and active_variant_product.variants.size > 1 -%}
           <div class="cp-bundle__variant-picker">
             <span class="cp-bundle__variant-label">
-              Finish: <strong data-cp-selected-finish>{{ active_variant_product.selected_or_first_available_variant.title | escape }}</strong>
+              Sonic Pod Finish: <strong data-cp-selected-finish>{{ active_variant_product.selected_or_first_available_variant.title | escape }}</strong>
             </span>
             <div class="cp-bundle__swatches" role="group" aria-label="Select Sonic Pod finish">
               {%- for variant in active_variant_product.variants -%}
@@ -244,7 +294,15 @@
                   assign v_lower = variant.title | downcase
                   assign dot_color = '#18181B'
                   if v_lower contains 'white' or v_lower contains 'stone' or v_lower contains 'cream'
-                    assign dot_color = '#F6F5F2'
+                    assign dot_color = '#FFFFFF'
+                  endif
+                  assign v_img = variant.featured_image
+                  if v_img == blank
+                    if forloop.first
+                      assign v_img = active_variant_product.featured_image
+                    else
+                      assign v_img = active_variant_product.images.last
+                    endif
                   endif
                 -%}
                 <button
@@ -252,6 +310,9 @@
                   class="cp-bundle__swatch"
                   data-cp-bundle-variant="{{ variant.id }}"
                   data-cp-variant-title="{{ variant.title | escape }}"
+                  {% if v_img != blank %}
+                    data-cp-variant-img="{{ v_img | image_url: width: 900 }}"
+                  {% endif %}
                   aria-pressed="{% if variant.id == active_variant_product.selected_or_first_available_variant.id %}true{% else %}false{% endif %}"
                   {% unless variant.available %}disabled{% endunless %}
                 >
@@ -321,8 +382,8 @@
     {
       "type": "image_picker",
       "id": "image",
-      "label": "Bundle image",
-      "info": "Leave blank to use bundled Complete Care Kit flat-lay photo."
+      "label": "Custom bundle photo (optional)",
+      "info": "Leave blank to display a live 3-item collage of the real Shopify products automatically."
     },
     {
       "type": "text",

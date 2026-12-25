@@ -73,13 +73,6 @@
             endfor
           endif
 
-          assign fallback_asset = 'cp-product-tablets.jpg'
-          if forloop.index == 2
-            assign fallback_asset = 'cp-product-mirror-case.jpg'
-          elsif forloop.index == 3
-            assign fallback_asset = 'cp-product-removal-tool.jpg'
-          endif
-
           assign card_title = block.settings.fallback_title
           assign card_url = routes.all_products_collection_url
           assign card_variant = blank
@@ -115,14 +108,7 @@
                   alt: card_title
               }}
             {%- else -%}
-              <img
-                src="{{ fallback_asset | asset_url }}"
-                alt="{{ card_title | escape }}"
-                class="cp-product-card__img"
-                width="900"
-                height="900"
-                loading="lazy"
-              >
+              {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg cp-product-card__img' }}
             {%- endif -%}
           </a>
 

@@ -926,16 +926,200 @@ h4,
   position: relative;
   display: block;
   aspect-ratio: 1 / 1;
-  background-color: var(--cp-surface);
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--cp-border);
   overflow: hidden;
+  padding: 1.8rem;
 }
 
 .cp-product-card__img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
   transition: transform 0.45s var(--cp-ease);
+}
+
+/* Split Studio Hero for Real Product Photography */
+.cp-hero-split {
+  background-color: var(--cp-bg);
+  padding-block: 3.6rem 5.2rem;
+  border-bottom: 1px solid var(--cp-border);
+}
+
+@media screen and (min-width: 990px) {
+  .cp-hero-split {
+    padding-block: 6.4rem 7.6rem;
+  }
+}
+
+.cp-hero-split__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3.2rem;
+  align-items: center;
+}
+
+@media screen and (min-width: 990px) {
+  .cp-hero-split__grid {
+    grid-template-columns: 1.04fr 0.96fr;
+    gap: 5.6rem;
+  }
+}
+
+.cp-hero-split__stage {
+  background-color: var(--cp-surface);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius-lg);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.cp-hero-split__frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  background-color: #ffffff;
+  border-radius: var(--cp-radius-md);
+  border: 1px solid var(--cp-border);
+  padding: 2.4rem;
+  overflow: hidden;
+}
+
+.cp-hero-split__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.35s var(--cp-ease);
+}
+
+.cp-hero-split__frame:hover .cp-hero-split__img {
+  transform: scale(1.025);
+}
+
+.cp-hero-split__finishes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.cp-hero-split__finish-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3.8rem;
+  padding: 0.5rem 1.3rem;
+  border-radius: 999px;
+  border: 1px solid var(--cp-border-strong);
+  background-color: var(--cp-bg);
+  color: var(--cp-ink);
+  font-family: inherit;
+  font-size: 1.32rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.cp-hero-split__finish-btn[aria-pressed='true'] {
+  border-color: var(--cp-ink);
+  background-color: #ffffff;
+  box-shadow: inset 0 0 0 1px var(--cp-ink);
+}
+
+/* Clinical Vector Stage for How It Works */
+.cp-step-card__icon-stage {
+  height: 13rem;
+  background-color: var(--cp-bg);
+  border-bottom: 1px solid var(--cp-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cp-ink);
+}
+
+.cp-step-card__svg {
+  width: 4.8rem;
+  height: 4.8rem;
+}
+
+/* Real 3-Product Collage for Complete Care Kit Bundle */
+.cp-bundle__img--contain {
+  object-fit: contain;
+  background-color: #ffffff;
+  padding: 2.4rem;
+}
+
+.cp-bundle-collage {
+  height: 100%;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  background-color: var(--cp-surface);
+}
+
+.cp-bundle-collage__hero,
+.cp-bundle-collage__tile {
+  position: relative;
+  background-color: #ffffff;
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cp-bundle-collage__hero {
+  flex: 1.25;
+  min-height: 24rem;
+  padding: 2.4rem 2.4rem 4rem;
+}
+
+.cp-bundle-collage__subgrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+  flex: 1;
+}
+
+.cp-bundle-collage__tile {
+  min-height: 16rem;
+  padding: 1.6rem 1.6rem 3.4rem;
+}
+
+.cp-bundle-collage__img {
+  width: 100%;
+  height: 100%;
+  max-height: 24rem;
+  object-fit: contain;
+  display: block;
+}
+
+.cp-bundle-collage__tile .cp-bundle-collage__img {
+  max-height: 13rem;
+}
+
+.cp-bundle-collage__tag {
+  position: absolute;
+  left: 1.1rem;
+  bottom: 1rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--cp-ink-muted);
+  background-color: var(--cp-bg);
+  border: 1px solid var(--cp-border);
+  border-radius: 999px;
+  padding: 0.25rem 0.85rem;
+  max-width: calc(100% - 2.2rem);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .cp-product-card:hover .cp-product-card__img {

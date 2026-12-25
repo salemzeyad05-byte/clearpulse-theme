@@ -169,7 +169,28 @@
      1. Delegated Click Handlers: Quick Add, Bundle Add, Variant Swatches, Upsells
      ------------------------------------------------------------------------ */
   document.addEventListener('click', async (event) => {
-    // Bundle Finish Swatch Selector (Matte Black / Matte White)
+    // Hero Real-Product Finish Preview Toggle (Black / White)
+    const heroFinishBtn = event.target.closest('[data-cp-hero-finish]');
+    if (heroFinishBtn) {
+      const stage = heroFinishBtn.closest('[data-cp-hero-stage]');
+      const img = stage?.querySelector('[data-cp-hero-img]');
+      if (stage && img) {
+        stage.querySelectorAll('[data-cp-hero-finish]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn === heroFinishBtn ? 'true' : 'false');
+        });
+        const nextSrc = heroFinishBtn.dataset.cpHeroFinish;
+        if (nextSrc) {
+          img.removeAttribute('srcset');
+          img.src = nextSrc;
+          if (heroFinishBtn.dataset.cpHeroFinishAlt) {
+            img.alt = heroFinishBtn.dataset.cpHeroFinishAlt;
+          }
+        }
+      }
+      return;
+    }
+
+    // Bundle Finish Swatch Selector (Black / White)
     const swatch = event.target.closest('[data-cp-bundle-variant]');
     if (swatch) {
       const root = swatch.closest('[data-cp-bundle-root]');
@@ -184,6 +205,11 @@
       const addButton = root.querySelector('[data-cp-bundle-add]');
       if (addButton && swatch.dataset.cpBundleVariant) {
         addButton.dataset.primaryVariant = swatch.dataset.cpBundleVariant;
+      }
+      const podImg = root.querySelector('[data-cp-bundle-pod-img]');
+      if (podImg && swatch.dataset.cpVariantImg) {
+        podImg.removeAttribute('srcset');
+        podImg.src = swatch.dataset.cpVariantImg;
       }
       return;
     }

@@ -47,14 +47,7 @@
                 alt: section.settings.col_manual_heading
             }}
           {%- else -%}
-            <img
-              src="{{ 'cp-step-2.jpg' | asset_url }}"
-              alt="{{ section.settings.col_manual_heading | escape }}"
-              class="cp-comparison__visual-img"
-              width="900"
-              height="675"
-              loading="lazy"
-            >
+            {{ 'image' | placeholder_svg_tag: 'placeholder-svg cp-comparison__visual-img' }}
           {%- endif -%}
           {%- if section.settings.left_visual_caption != blank -%}
             <figcaption class="cp-comparison__visual-caption">
@@ -76,14 +69,7 @@
                 alt: section.settings.col_clearpulse_heading
             }}
           {%- else -%}
-            <img
-              src="{{ 'cp-product-pod-duo.jpg' | asset_url }}"
-              alt="{{ section.settings.col_clearpulse_heading | escape }}"
-              class="cp-comparison__visual-img"
-              width="1000"
-              height="1000"
-              loading="lazy"
-            >
+            {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg cp-comparison__visual-img' }}
           {%- endif -%}
           {%- if section.settings.right_visual_caption != blank -%}
             <figcaption class="cp-comparison__visual-caption">
